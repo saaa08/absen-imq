@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi Sekolah · Senin–Rabu</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <p class="blessing">ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA</p>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="3.5" width="15" height="17" rx="3"></rect>
+          <path d="M8.5 9.5h7M8.5 13h4.5"></path>
+          <path d="M9.5 17.2l1.6 1.6 3-3.4"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <input id="schoolName" class="school-input" value="ABSENSI IMQ 25" maxlength="60"
+               aria-label="Nama sekolah" spellcheck="false" autocomplete="off">
+        <p class="brand-sub">Absensi hari Senin · Selasa · Rabu</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Menu utama">
+    <button type="button" class="tab is-active" data-tab="absen" aria-pressed="true">Absensi</button>
+    <button type="button" class="tab" data-tab="siswa" aria-pressed="false">Data siswa <span class="tab-badge" id="studentBadge">0</span></button>
+    <button type="button" class="tab" data-tab="rekap" aria-pressed="false">Rekap</button>
+  </nav>
+
+  <div class="class-bar">
+    <span class="week-label">Kelas</span>
+    <div class="class-chips" id="classChips" role="group" aria-label="Filter kelas"></div>
+  </div>
+
+  <main>
+    <!-- ============ ABSENSI ============ -->
+    <section class="panel" data-panel="absen" id="panel-absen">
+      <div class="date-card">
+        <div class="date-nav">
+          <button type="button" class="icon-btn" id="prevDay" aria-label="Hari sekolah sebelumnya" title="Hari sekolah sebelumnya">&#8592;</button>
+          <div class="date-main">
+            <p class="eyebrow">Tanggal absensi</p>
+            <div class="date-line">
+              <input type="date" id="dateInput" class="date-input" aria-label="Pilih tanggal">
+              <button type="button" class="btn btn-soft btn-sm" id="todayBtn">Hari ini</button>
+            </div>
+            <p class="date-label" id="dayLabel"></p>
+          </div>
+          <button type="button" class="icon-btn" id="nextDay" aria-label="Hari sekolah berikutnya" title="Hari sekolah berikutnya">&#8594;</button>
+        </div>
+        <div class="week-strip">
+          <span class="week-label">Minggu ini</span>
+          <div class="chips" id="weekChips"></div>
+        </div>
+      </div>
+
+      <div class="notice" id="dayNotice" hidden>
+        <span>Tanggal ini bukan hari sekolah (Senin–Rabu).</span>
+        <button type="button" class="linklike" id="snapBtn">Pindah ke hari sekolah terdekat</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div class="progress" id="progress" hidden>
+        <div class="bar"><i></i></div>
+        <span class="muted"></span>
+      </div>
+
+      <div class="list-card">
+        <div class="list-head">
+          <div>
+            <h2>Daftar siswa</h2>
+            <p class="muted" id="listHint">Klik Hadir, Izin, atau Ghoib untuk mengisi.</p>
+          </div>
+          <div class="list-actions">
+            <button type="button" class="btn btn-sm" id="markAll">Tandai semua hadir</button>
+            <button type="button" class="btn btn-sm" id="clearDay">Kosongkan</button>
+            <button type="button" class="btn btn-sm" id="shareBtn">Bagikan</button>
+            <button type="button" class="btn btn-sm" id="printBtn">Cetak</button>
+            <button type="button" class="btn btn-sm" id="csvDay">CSV</button>
+          </div>
+        </div>
+
+        <div class="student-list" id="studentList"></div>
+
+        <div class="empty" id="emptyAbsen" hidden>
+          <p class="empty-title" id="emptyAbsenTitle">Belum ada siswa</p>
+          <p class="muted" id="emptyAbsenText">Tambahkan nama siswa dulu untuk mulai mengisi absensi.</p>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn">+ Tambah siswa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DATA SISWA ============ -->
+    <section class="panel" data-panel="siswa" id="panel-siswa" hidden>
+      <div class="card">
+        <div class="list-head" style="padding:0 0 14px">
+          <div>
+            <h2>Data siswa</h2>
+            <p class="muted" id="studentCount">0 siswa</p>
+          </div>
+          <div class="list-actions">
+            <div class="search">
+              <input type="search" id="studentSearch" placeholder="Cari nama atau kelas…" aria-label="Cari siswa">
+            </div>
+            <button type="button" class="btn btn-sm" id="deleteModeBtn">Mode hapus</button>
+            <button type="button" class="btn btn-sm" id="importExcel" title="Pilih file .xlsx berisi daftar nama per kelas">Impor daftar Excel</button>
+            <input type="file" id="excelFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+            <button type="button" class="btn btn-primary btn-sm" id="addStudent">+ Tambah siswa</button>
+          </div>
+        </div>
+
+        <div class="delete-bar" id="deleteBar" hidden>
+          <div class="delete-info">
+            <strong id="deleteCount">0 dipilih</strong>
+            <span>Centang siswa yang salah, lalu hapus.</span>
+          </div>
+          <div class="delete-actions">
+            <button type="button" class="btn btn-sm" id="selectAllBtn">Pilih semua</button>
+            <button type="button" class="btn btn-sm btn-danger" id="deleteSelectedBtn" disabled>Hapus terpilih</button>
+            <button type="button" class="btn btn-sm" id="cancelDeleteBtn">Batal</button>
+          </div>
+        </div>
+
+        <div class="student-admin" id="studentAdmin"></div>
+
+        <div class="empty" id="emptySiswa" hidden>
+          <p class="empty-title" id="emptySiswaTitle">Daftar siswa masih kosong</p>
+          <p class="muted" id="emptySiswaText">Tambahkan satu per satu, atau tempel daftar kelas sekaligus di bawah.</p>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn2">+ Tambah siswa</button>
+        </div>
+
+        <details class="bulk" id="bulkBox">
+          <summary>Tambah banyak siswa sekaligus</summary>
+          <p class="hint">Satu siswa per baris. Format: <code>Nama</code> atau <code>Nama, Manajemen</code>. Nama tanpa kelas memakai pilihan kelas di bawah.</p>
+          <div class="bulk-row">
+            <label class="field field-inline">
+              Kelas untuk daftar ini
+              <select id="bulkKelas">
+                <option value="Manajemen">Manajemen</option>
+                <option value="Keguruan">Keguruan</option>
+              </select>
+            </label>
+          </div>
+          <textarea id="bulkInput" rows="5" placeholder="Ahmad Fauzi&#10;Siti Aisyah&#10;Muhammad Rizki, Keguruan"></textarea>
+          <div class="bulk-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="bulkAdd">Tambahkan</button>
+          </div>
+        </details>
+        <p class="hint seed-hint"><button type="button" class="linklike" id="seedListBtn">Muat daftar bawaan (76 siswa)</button> — pakai ini kalau daftar Excel bawaan terhapus.</p>
+      </div>
+    </section>
+
+    <!-- ============ REKAP ============ -->
+    <section class="panel" data-panel="rekap" id="panel-rekap" hidden>
+      <div class="card rekap-overview-card">
+        <div class="list-head" style="padding:0 0 14px">
+          <div>
+            <h2>Persentase per kelas</h2>
+            <p class="muted" id="overviewSub"></p>
+          </div>
+          <p class="overview-hint">Klik kartu untuk melihat rincian kelas.</p>
+        </div>
+        <div class="overview-grid" id="rekapOverview"></div>
+      </div>
+
+      <div class="card">
+        <div class="list-head" style="padding:0 0 14px">
+          <div>
+            <h2>Rekap bulanan</h2>
+            <p class="muted" id="rekapSub"></p>
+          </div>
+          <div class="list-actions">
+            <input type="month" id="monthInput" class="date-input" aria-label="Pilih bulan">
+            <button type="button" class="btn btn-sm" id="csvMonth">Unduh CSV</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="l-hadir"></i> Hadir</span>
+          <span><i class="l-izin"></i> Izin</span>
+          <span><i class="l-ghoib"></i> Ghoib</span>
+          <span>Klik sel untuk membuka tanggal tersebut.</span>
+          <span>Persentase per siswa dihitung dari absensi yang sudah diisi.</span>
+        </div>
+
+        <div class="table-wrap" id="rekapTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="save-note" id="saveNote">Data disimpan otomatis di browser ini</span>
+    <div class="footer-actions">
+      <button type="button" class="linklike" id="backupBtn">Cadangkan data</button>
+      <button type="button" class="linklike" id="restoreBtn">Pulihkan</button>
+      <button type="button" class="linklike danger" id="wipeBtn">Hapus semua data</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ DIALOG SISWA ============ -->
+<dialog id="studentDialog" aria-labelledby="dialogTitle">
+  <form id="studentForm" class="dialog-form" novalidate>
+    <h2 id="dialogTitle">Tambah siswa</h2>
+    <label class="field">
+      Nama siswa
+      <input id="fName" type="text" maxlength="60" autocomplete="off" placeholder="cth. Ahmad Fauzi">
+    </label>
+    <label class="field">
+      Kelas
+      <select id="fKelas" required>
+        <option value="">— Pilih kelas —</option>
+        <option value="Manajemen">Manajemen</option>
+        <option value="Keguruan">Keguruan</option>
+      </select>
+    </label>
+    <p class="form-error" id="formError" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="linklike danger dialog-delete" id="dialogDelete" hidden>Hapus siswa ini</button>
+      <button type="button" class="btn" id="cancelDialog">Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ DIALOG BAGIKAN ============ -->
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <div class="share-body">
+    <div class="share-head">
+      <div>
+        <h2 id="shareTitle">Bagikan absensi</h2>
+        <p class="muted" id="shareSub"></p>
+      </div>
+      <button type="button" class="icon-btn" id="shareClose" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="share-preview" id="sharePreview"></div>
+
+    <div class="share-actions">
+      <button type="button" class="btn" id="shareCopyText">Salin teks</button>
+      <button type="button" class="btn" id="shareCopyImg">Salin gambar</button>
+      <button type="button" class="btn" id="shareDownload">Unduh gambar</button>
+      <button type="button" class="btn btn-primary" id="shareNative">Bagikan…</button>
+    </div>
+
+    <p class="share-note">Penerima hanya melihat gambar/ringkasan ini, bukan tampilan aplikasi. Data tanggal lain tidak ikut terkirim.</p>
+  </div>
+</dialog>
+
+<div id="printArea" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
