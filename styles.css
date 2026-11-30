@@ -436,6 +436,22 @@ table.rekap{border-collapse:separate;border-spacing:0;width:100%;font-size:.85re
 }
 .save-note{font-size:.76rem;color:var(--muted)}
 .footer-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sync-status.is-on{color:var(--hadir);font-weight:700}
+.sync-status.is-error{color:var(--ghoib);font-weight:700}
+
+.sync-intro{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted)}
+.sync-mode{display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:var(--ink-2)}
+.sync-mode label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;line-height:1.45}
+.sync-mode input{margin-top:2px;accent-color:var(--brand)}
+.sync-result{
+  margin:0;font-size:.8rem;line-height:1.5;color:var(--brand-dark);
+  background:var(--brand-soft);border-radius:9px;padding:8px 10px;
+}
+.sync-result.is-error{color:#a92c33;background:var(--ghoib-soft)}
+.sync-steps{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line-2);padding-top:10px}
+.sync-steps summary{cursor:pointer;font-weight:650;color:var(--brand-dark);font-size:.8rem}
+.sync-steps ol{margin:8px 0;padding-left:18px;line-height:1.55}
+.sync-steps code{background:#f3effa;border-radius:5px;padding:1px 5px;font-size:.75rem;color:var(--ink-2)}
 
 /* ---------- Toast ---------- */
 .toast{

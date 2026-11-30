@@ -15,6 +15,8 @@
   var AVATAR_COLORS = ['#6d28d9', '#7c3aed', '#5b21b6', '#9333ea', '#8b5cf6', '#4c1d95', '#a21caf', '#6b21a8'];
   var MAX_IZIN_NOTE = 200;
   var SEED_KEY = 'absen-imq-seed-excel-v1';
+  var SYNC_KEY = 'absen-imq-sync-v1';
+  var SYNC_REV_KEY = 'absen-imq-sync-rev-v1';
   var SEED_STUDENTS = [
     { name: "Arifa'i Maulana Yusuf", kelas: 'Keguruan' },
     { name: 'Bahrudin Abdul Mujib', kelas: 'Keguruan' },
@@ -166,6 +168,26 @@
     uidCounter++;
     return 's' + Date.now().toString(36) + uidCounter.toString(36) + Math.random().toString(36).slice(2, 6);
   }
+  var lastStamp = 0;
+  function nextTs() {
+    var t = Date.now();
+    if (t <= lastStamp) t = lastStamp + 1;
+    lastStamp = t;
+    return t;
+  }
+  function attKey(date, id) { return date + '|' + id; }
+  function maxRev(src) {
+    var max = Number(src && src.school) || 0;
+    ['students', 'attendance'].forEach(function (group) {
+      var map = src && src[group];
+      if (!map || typeof map !== 'object') return;
+      Object.keys(map).forEach(function (k) {
+        var n = Number(map[k]) || 0;
+        if (n > max) max = n;
+      });
+    });
+    return max;
+  }
   function checkLogin() {
     try {
       var remember = localStorage.getItem('absen-imq-logged-in');
@@ -248,7 +270,9 @@
       if (!name || CLASSES.indexOf(kelas) === -1) return;
       var key = name.toLowerCase() + '|' + kelas;
       if (existing[key]) return;
-      state.students.push({ id: uid(), name: name, kelas: kelas });
+      var id = uid();
+      state.students.push({ id: id, name: name, kelas: kelas });
+      touchStudent(id);
       existing[key] = true;
       added++;
     });
@@ -282,14 +306,65 @@
   function setIzinNote(key, id, value) {
     var text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, MAX_IZIN_NOTE);
     var rec = state.attendance[key] || {};
+    var old = izinNoteFor(key, id);
     if (rec[id] !== 'izin' || !text) {
-      clearIzinNote(key, id);
+      if (old) {
+        clearIzinNote(key, id);
+        touchAttendance(key, id);
+      }
       return '';
     }
+    if (text === old) return text;
     if (!state.izinNotes) state.izinNotes = {};
     if (!state.izinNotes[key]) state.izinNotes[key] = {};
     state.izinNotes[key][id] = text;
+    touchAttendance(key, id);
     return text;
+  }
+
+  /* ---------------- penanda perubahan untuk sinkronisasi ---------------- */
+  function touchSchool() {
+    var t = nextTs();
+    state.rev.school = t;
+    state.dirty.school = true;
+    return t;
+  }
+  function touchStudent(id) {
+    var t = nextTs();
+    state.rev.students[id] = t;
+    state.dirty.students[id] = true;
+    return t;
+  }
+  function touchAttendance(date, id) {
+    var k = attKey(date, id);
+    var t = nextTs();
+    state.rev.attendance[k] = t;
+    state.dirty.attendance[k] = true;
+    return t;
+  }
+  function markAllDirty() {
+    var t = nextTs();
+    state.rev.school = t;
+    state.dirty.school = true;
+    state.students.forEach(function (s) {
+      state.rev.students[s.id] = t;
+      state.dirty.students[s.id] = true;
+    });
+    Object.keys(state.attendance).forEach(function (date) {
+      var rec = state.attendance[date];
+      Object.keys(rec).forEach(function (id) {
+        var k = attKey(date, id);
+        state.rev.attendance[k] = t;
+        state.dirty.attendance[k] = true;
+      });
+    });
+    Object.keys(state.rev.students).forEach(function (id) {
+      var exists = state.students.some(function (s) { return s.id === id; });
+      if (!exists) {
+        state.rev.students[id] = t;
+        state.dirty.students[id] = true;
+      }
+    });
   }
 
   /* ---------------- pembaca file .xlsx (tanpa internet/library) ---------------- */
@@ -442,7 +517,9 @@
       if (!name || CLASSES.indexOf(kelas) === -1) return;
       var key = name.toLowerCase() + '|' + kelas;
       if (existing[key]) return;
-      state.students.push({ id: uid(), name: name, kelas: kelas });
+      var id = uid();
+      state.students.push({ id: id, name: name, kelas: kelas });
+      touchStudent(id);
       existing[key] = true;
       added++;
     });
@@ -455,7 +532,14 @@
 
   /* ---------------- data / storage ---------------- */
   function defaultState() {
-    return { school: DEFAULT_SCHOOL, students: [], attendance: {}, izinNotes: {} };
+    return {
+      school: DEFAULT_SCHOOL,
+      students: [],
+      attendance: {},
+      izinNotes: {},
+      rev: { school: 0, students: {}, attendance: {} },
+      dirty: { school: false, students: {}, attendance: {} }
+    };
   }
   function sanitize(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
@@ -503,8 +587,55 @@
       school: String(src.school || '').trim().slice(0, 60) || DEFAULT_SCHOOL,
       students: students,
       attendance: attendance,
-      izinNotes: izinNotes
+      izinNotes: izinNotes,
+      rev: sanitizeRev(src.rev, seen),
+      dirty: sanitizeDirty(src.dirty, seen)
     };
+  }
+  function sanitizeRev(raw, seen) {
+    var out = { school: 0, students: {}, attendance: {} };
+    var src = raw && typeof raw === 'object' ? raw : {};
+    out.school = Number(src.school) || 0;
+    ['students', 'attendance'].forEach(function (group) {
+      var map = src[group];
+      if (!map || typeof map !== 'object') return;
+      Object.keys(map).forEach(function (k) {
+        var n = Number(map[k]) || 0;
+        if (!n) return;
+        if (group === 'students') {
+          if (k) out.students[k] = n;
+          return;
+        }
+        var cut = k.indexOf('|');
+        if (cut < 0) return;
+        var date = k.slice(0, cut);
+        var id = k.slice(cut + 1);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && seen.has(id)) out.attendance[k] = n;
+      });
+    });
+    return out;
+  }
+  function sanitizeDirty(raw, seen) {
+    var out = { school: false, students: {}, attendance: {} };
+    var src = raw && typeof raw === 'object' ? raw : {};
+    out.school = Boolean(src.school);
+    ['students', 'attendance'].forEach(function (group) {
+      var map = src[group];
+      if (!map || typeof map !== 'object') return;
+      Object.keys(map).forEach(function (k) {
+        if (!map[k]) return;
+        if (group === 'students') {
+          if (k) out.students[k] = true;
+          return;
+        }
+        var cut = k.indexOf('|');
+        if (cut < 0) return;
+        var date = k.slice(0, cut);
+        var id = k.slice(cut + 1);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && seen.has(id)) out.attendance[k] = true;
+      });
+    });
+    return out;
   }
   function loadState() {
     try {
@@ -526,6 +657,7 @@
   }
 
   var state = loadState();
+  lastStamp = maxRev(state.rev);
   var selectedKey = initialDate();
   var kelasFilter = loadKelasFilter();
   var editingId = null;
@@ -537,6 +669,14 @@
   var shareState = { canvas: null, blob: null, text: '', filename: '' };
   var loggedIn = false;
   var adminName = '';
+  var syncCfg = loadSyncConfig();
+  var syncRev = loadSyncRev();
+  var syncEpoch = loadSyncEpoch();
+  var syncTimer = null;
+  var syncBusy = false;
+  var syncQueued = false;
+  var applyingRemote = false;
+  var syncState = 'off';
 
   function visibleStudents() {
     if (kelasFilter === 'Semua') return state.students;
@@ -601,6 +741,20 @@
     restoreBtn: document.getElementById('restoreBtn'),
     restoreFile: document.getElementById('restoreFile'),
     wipeBtn: document.getElementById('wipeBtn'),
+    syncBtn: document.getElementById('syncBtn'),
+    syncStatus: document.getElementById('syncStatus'),
+    syncDialog: document.getElementById('syncDialog'),
+    syncForm: document.getElementById('syncForm'),
+    syncUrl: document.getElementById('syncUrl'),
+    syncToken: document.getElementById('syncToken'),
+    syncModeBox: document.getElementById('syncModeBox'),
+    syncModeUpload: document.getElementById('syncModeUpload'),
+    syncModeDownload: document.getElementById('syncModeDownload'),
+    syncSave: document.getElementById('syncSave'),
+    syncNowBtn: document.getElementById('syncNowBtn'),
+    syncDisconnect: document.getElementById('syncDisconnect'),
+    syncClose: document.getElementById('syncClose'),
+    syncDialogStatus: document.getElementById('syncDialogStatus'),
     studentDialog: document.getElementById('studentDialog'),
     studentForm: document.getElementById('studentForm'),
     dialogTitle: document.getElementById('dialogTitle'),
@@ -621,7 +775,7 @@
     toast: document.getElementById('toast')
   };
 
-  function save() {
+  function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -630,12 +784,470 @@
     var t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     els.saveNote.textContent = 'Tersimpan di perangkat ini · ' + t;
   }
+  function save() {
+    persist();
+    if (!applyingRemote) scheduleSync();
+  }
+  function setSyncNote(text) {
+    if (els.syncStatus) els.syncStatus.textContent = text;
+  }
   function toast(msg) {
     els.toast.textContent = msg;
     els.toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2400);
   }
+
+  /* ---------------- sinkronisasi Google Sheets (Apps Script) ---------------- */
+  function loadSyncConfig() {
+    try {
+      var raw = localStorage.getItem(SYNC_KEY);
+      if (!raw) return { url: '', token: '' };
+      var data = JSON.parse(raw);
+      return {
+        url: String((data && data.url) || '').trim(),
+        token: String((data && data.token) || '').trim()
+      };
+    } catch (e) {
+      return { url: '', token: '' };
+    }
+  }
+  function saveSyncConfig() {
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch (e) { /* abaikan */ }
+  }
+  function loadSyncRev() {
+    try { return Number(localStorage.getItem(SYNC_REV_KEY)) || 0; } catch (e) { return 0; }
+  }
+  function saveSyncRev() {
+    try { localStorage.setItem(SYNC_REV_KEY, String(syncRev || 0)); } catch (e) { /* abaikan */ }
+  }
+  function loadSyncEpoch() {
+    try { return localStorage.getItem(SYNC_REV_KEY + '-epoch') || ''; } catch (e) { return ''; }
+  }
+  function saveSyncEpoch() {
+    try { localStorage.setItem(SYNC_REV_KEY + '-epoch', syncEpoch || ''); } catch (e) { /* abaikan */ }
+  }
+  function ensureSyncState() {
+    if (!state.rev || typeof state.rev !== 'object') state.rev = { school: 0, students: {}, attendance: {} };
+    if (!state.rev.students) state.rev.students = {};
+    if (!state.rev.attendance) state.rev.attendance = {};
+    if (!state.dirty || typeof state.dirty !== 'object') state.dirty = { school: false, students: {}, attendance: {} };
+    if (!state.dirty.students) state.dirty.students = {};
+    if (!state.dirty.attendance) state.dirty.attendance = {};
+  }
+  function syncEnabled() { return Boolean(syncCfg && syncCfg.url); }
+  function renderSyncStatus() {
+    if (!els.syncStatus) return;
+    var label = 'Cloud: nonaktif';
+    if (syncEnabled()) {
+      if (syncState === 'syncing') label = 'Cloud: menyinkron…';
+      else if (syncState === 'pending') label = 'Cloud: menunggu…';
+      else if (syncState === 'error') label = 'Cloud: gagal — klik untuk coba lagi';
+      else label = 'Cloud: aktif';
+    }
+    els.syncStatus.textContent = label;
+    els.syncStatus.classList.toggle('is-on', syncEnabled() && syncState !== 'error');
+    els.syncStatus.classList.toggle('is-error', syncState === 'error');
+  }
+  function setSyncState(kind) {
+    syncState = kind;
+    renderSyncStatus();
+  }
+  function setDialogSyncStatus(text, isError) {
+    if (!els.syncDialogStatus) return;
+    els.syncDialogStatus.hidden = !text;
+    els.syncDialogStatus.textContent = text || '';
+    els.syncDialogStatus.classList.toggle('is-error', Boolean(isError));
+  }
+  function hasDirtyChanges() {
+    ensureSyncState();
+    if (state.dirty.school) return true;
+    return Object.keys(state.dirty.students).some(function (k) { return state.dirty.students[k]; }) ||
+      Object.keys(state.dirty.attendance).some(function (k) { return state.dirty.attendance[k]; });
+  }
+  function buildPushPayload() {
+    ensureSyncState();
+    var students = [];
+    Object.keys(state.dirty.students).forEach(function (id) {
+      if (!state.dirty.students[id]) return;
+      var ts = Number(state.rev.students[id]) || 0;
+      if (!ts) return;
+      var student = state.students.find(function (s) { return s.id === id; });
+      if (student) {
+        students.push({ id: id, name: student.name, kelas: student.kelas || '', updatedAt: ts, deleted: false });
+      } else {
+        students.push({ id: id, name: '', kelas: '', updatedAt: ts, deleted: true });
+      }
+    });
+    var attendance = [];
+    Object.keys(state.dirty.attendance).forEach(function (key) {
+      if (!state.dirty.attendance[key]) return;
+      var cut = key.indexOf('|');
+      if (cut < 0) return;
+      var date = key.slice(0, cut);
+      var id = key.slice(cut + 1);
+      var ts = Number(state.rev.attendance[key]) || 0;
+      if (!ts) return;
+      var status = (state.attendance[date] || {})[id] || '';
+      attendance.push({
+        date: date,
+        studentId: id,
+        status: STATUS[status] ? status : '',
+        note: status === 'izin' ? izinNoteFor(date, id) : '',
+        updatedAt: ts
+      });
+    });
+    var school = state.dirty.school && state.rev.school
+      ? { value: state.school, updatedAt: state.rev.school }
+      : null;
+    if (!school && !students.length && !attendance.length) return null;
+    return {
+      action: 'push',
+      token: syncCfg.token,
+      school: school,
+      students: students,
+      attendance: attendance
+    };
+  }
+  function jsonpRequest(url) {
+    return new Promise(function (resolve, reject) {
+      var cb = '__absenSync' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      var script = document.createElement('script');
+      var timer = setTimeout(function () {
+        cleanup();
+        reject(new Error('Koneksi ke Google Sheets timeout.'));
+      }, 25000);
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cb] = function (data) { cleanup(); resolve(data); };
+      script.onerror = function () { cleanup(); reject(new Error('Tidak bisa menghubungi Google Sheets.')); };
+      script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + cb + '&_=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+  function removeStudentLocal(id) {
+    state.students = state.students.filter(function (s) { return s.id !== id; });
+    Object.keys(state.attendance).forEach(function (date) {
+      var rec = state.attendance[date];
+      if (!rec || !rec[id]) return;
+      delete rec[id];
+      if (!Object.keys(rec).length) delete state.attendance[date];
+    });
+    Object.keys(state.izinNotes || {}).forEach(function (date) {
+      var notes = state.izinNotes[date];
+      if (!notes || !notes[id]) return;
+      delete notes[id];
+      if (!Object.keys(notes).length) delete state.izinNotes[date];
+    });
+    Object.keys(state.rev.attendance).forEach(function (key) {
+      if (key.slice(key.indexOf('|') + 1) === id) delete state.rev.attendance[key];
+    });
+    delete state.dirty.students[id];
+  }
+  function resetLocalForCloud() {
+    state.students = [];
+    state.attendance = {};
+    state.izinNotes = {};
+    state.rev = { school: 0, students: {}, attendance: {} };
+    state.dirty = { school: false, students: {}, attendance: {} };
+    lastStamp = 0;
+    selectedIds.clear();
+  }
+  function applyPull(data) {
+    ensureSyncState();
+    var changed = false;
+    var touched = false;
+    if (data.epoch && !syncEpoch) {
+      syncEpoch = String(data.epoch);
+      saveSyncEpoch();
+    }
+    if (data.school && Number(data.school.updatedAt) >= (Number(state.rev.school) || 0)) {
+      var school = String(data.school.value || '').trim().slice(0, 60);
+      var schoolRev = Number(data.school.updatedAt) || 0;
+      if (school && school !== state.school) {
+        state.school = school;
+        if (els.schoolName) els.schoolName.value = school;
+        changed = true;
+        touched = true;
+      }
+      if (schoolRev !== (Number(state.rev.school) || 0) || state.dirty.school) touched = true;
+      state.rev.school = schoolRev;
+      state.dirty.school = false;
+    }
+    (data.students || []).forEach(function (rec) {
+      var id = String((rec && rec.id) || '');
+      if (!id) return;
+      var ts = Number(rec.updatedAt) || 0;
+      if (ts < (Number(state.rev.students[id]) || 0)) return;
+      touched = true;
+      if (rec.deleted) {
+        if (state.students.some(function (s) { return s.id === id; })) changed = true;
+        removeStudentLocal(id);
+        state.rev.students[id] = ts;
+        return;
+      }
+      var name = String(rec.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      if (!name) return;
+      var kelas = normalizeKelas(rec.kelas);
+      var student = state.students.find(function (s) { return s.id === id; });
+      if (student) {
+        if (student.name !== name || student.kelas !== kelas) {
+          student.name = name;
+          student.kelas = kelas;
+          changed = true;
+        }
+      } else {
+        state.students.push({ id: id, name: name, kelas: kelas });
+        changed = true;
+      }
+      state.rev.students[id] = ts;
+      delete state.dirty.students[id];
+    });
+    (data.attendance || []).forEach(function (rec) {
+      var date = String((rec && rec.date) || '');
+      var id = String((rec && rec.studentId) || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !id) return;
+      if (!state.students.some(function (s) { return s.id === id; })) return;
+      var key = attKey(date, id);
+      var ts = Number(rec.updatedAt) || 0;
+      if (ts < (Number(state.rev.attendance[key]) || 0)) return;
+      touched = true;
+      var status = STATUS[rec.status] ? rec.status : '';
+      var note = status === 'izin'
+        ? String(rec.note || '').replace(/\s+/g, ' ').trim().slice(0, MAX_IZIN_NOTE)
+        : '';
+      var day = state.attendance[date];
+      if (!status) {
+        if (day && day[id]) {
+          delete day[id];
+          if (!Object.keys(day).length) delete state.attendance[date];
+          changed = true;
+        }
+        if (state.izinNotes && state.izinNotes[date] && state.izinNotes[date][id]) {
+          delete state.izinNotes[date][id];
+          if (!Object.keys(state.izinNotes[date]).length) delete state.izinNotes[date];
+          changed = true;
+        }
+      } else {
+        if (!state.attendance[date]) state.attendance[date] = {};
+        if (state.attendance[date][id] !== status) {
+          state.attendance[date][id] = status;
+          changed = true;
+        }
+        var oldNote = izinNoteFor(date, id);
+        if (note) {
+          if (!state.izinNotes) state.izinNotes = {};
+          if (!state.izinNotes[date]) state.izinNotes[date] = {};
+          if (oldNote !== note) {
+            state.izinNotes[date][id] = note;
+            changed = true;
+          }
+        } else if (oldNote) {
+          clearIzinNote(date, id);
+          changed = true;
+        }
+      }
+      state.rev.attendance[key] = ts;
+      delete state.dirty.attendance[key];
+    });
+    var rev = Number(data.rev) || 0;
+    if (rev > syncRev) syncRev = rev;
+    saveSyncRev();
+    lastStamp = Math.max(lastStamp, maxRev(state.rev));
+    if (touched) {
+      applyingRemote = true;
+      try { persist(); } finally { applyingRemote = false; }
+    }
+    if (changed) renderAll();
+    return changed;
+  }
+  function pullChanges() {
+    var sep = syncCfg.url.indexOf('?') === -1 ? '?' : '&';
+    var url = syncCfg.url + sep + 'action=pull&since=' + encodeURIComponent(syncRev) +
+      '&token=' + encodeURIComponent(syncCfg.token);
+    return jsonpRequest(url).then(function (data) {
+      if (!data || data.ok !== true) {
+        throw new Error(data && data.error ? data.error : 'Respon Google Sheets tidak dikenali.');
+      }
+      if (data.epoch && syncEpoch && String(data.epoch) !== syncEpoch) {
+        syncEpoch = String(data.epoch);
+        saveSyncEpoch();
+        syncRev = 0;
+        saveSyncRev();
+        resetLocalForCloud();
+        applyingRemote = true;
+        try { persist(); } finally { applyingRemote = false; }
+        renderAll();
+        return pullChanges();
+      }
+      applyPull(data);
+      return true;
+    });
+  }
+  function pushChanges() {
+    var payload = buildPushPayload();
+    if (!payload) return Promise.resolve(false);
+    return fetch(syncCfg.url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () { return true; });
+  }
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+  function syncNow(opts) {
+    opts = opts || {};
+    if (!syncEnabled()) {
+      renderSyncStatus();
+      return Promise.resolve(false);
+    }
+    if (syncBusy) {
+      syncQueued = true;
+      return Promise.resolve(false);
+    }
+    syncBusy = true;
+    setSyncState('syncing');
+    if (els.syncDialog && els.syncDialog.open) setDialogSyncStatus('Menyinkronkan…');
+    var work;
+    if (opts.pushFirst) {
+      work = pushChanges()
+        .then(function (pushed) { return pushed ? wait(350) : null; })
+        .then(pullChanges);
+    } else {
+      work = pullChanges()
+        .then(pushChanges)
+        .then(function (pushed) { return pushed ? wait(350).then(pullChanges) : null; });
+    }
+    return work
+      .then(function () {
+        syncBusy = false;
+        var dirty = hasDirtyChanges();
+        setSyncState(dirty ? 'pending' : 'ok');
+        if (els.syncDialog && els.syncDialog.open) {
+          if (dirty) setDialogSyncStatus('Sebagian data belum terkirim, mencoba lagi…');
+          else setDialogSyncStatus('Tersinkron pukul ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + '.');
+        }
+        clearTimeout(syncTimer);
+        if (dirty) syncTimer = setTimeout(syncNow, 4000);
+        if (syncQueued) {
+          syncQueued = false;
+          return syncNow();
+        }
+        return true;
+      })
+      .catch(function (err) {
+        syncBusy = false;
+        setSyncState('error');
+        console.error('Sinkronisasi gagal:', err);
+        setDialogSyncStatus((err && err.message) ? err.message : 'Sinkronisasi gagal.', true);
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(syncNow, 15000);
+        return false;
+      });
+  }
+  function scheduleSync() {
+    if (!syncEnabled() || applyingRemote) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncNow, 1800);
+  }
+  function normSyncUrl(url) {
+    return String(url || '').trim().replace(/\s+/g, '');
+  }
+  function startSyncSetup(url, token, mode) {
+    syncCfg = { url: normSyncUrl(url), token: String(token || '').trim() };
+    saveSyncConfig();
+    syncRev = 0;
+    saveSyncRev();
+    syncEpoch = '';
+    saveSyncEpoch();
+    if (mode === 'upload') {
+      markAllDirty();
+      persist();
+    } else {
+      resetLocalForCloud();
+      persist();
+    }
+    renderAll();
+    return syncNow({ pushFirst: mode === 'upload' });
+  }
+  function disconnectSync() {
+    syncCfg = { url: '', token: '' };
+    try { localStorage.removeItem(SYNC_KEY); } catch (e) { /* abaikan */ }
+    syncRev = 0;
+    saveSyncRev();
+    syncEpoch = '';
+    saveSyncEpoch();
+    clearTimeout(syncTimer);
+    syncState = 'off';
+    renderSyncStatus();
+  }
+  function wipeCloud() {
+    if (!syncEnabled()) return Promise.resolve(false);
+    return fetch(syncCfg.url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'wipe', token: syncCfg.token })
+    }).then(function () {
+      syncRev = 0;
+      saveSyncRev();
+      syncEpoch = '';
+      saveSyncEpoch();
+      return wait(400);
+    }).then(pullChanges).catch(function (err) {
+      console.error('Gagal menghapus data cloud:', err);
+    });
+  }
+  function openSyncDialog() {
+    if (!els.syncDialog) return;
+    var configured = syncEnabled();
+    els.syncUrl.value = syncCfg.url;
+    els.syncToken.value = syncCfg.token;
+    els.syncModeBox.hidden = configured;
+    els.syncSave.textContent = configured ? 'Simpan' : 'Simpan & sinkronkan';
+    els.syncDisconnect.hidden = !configured;
+    setDialogSyncStatus('');
+    renderSyncStatus();
+    if (!els.syncDialog.open) els.syncDialog.showModal();
+  }
+  function submitSyncForm() {
+    var url = normSyncUrl(els.syncUrl.value);
+    var token = els.syncToken.value.trim();
+    if (!url) {
+      setDialogSyncStatus('URL Web App wajib diisi.', true);
+      els.syncUrl.focus();
+      return;
+    }
+    if (!/^https?:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url)) {
+      setDialogSyncStatus('URL harus berupa link Web App Apps Script yang berakhiran /exec.', true);
+      els.syncUrl.focus();
+      return;
+    }
+    var changed = url !== syncCfg.url || token !== syncCfg.token;
+    if (!syncEnabled() || changed) {
+      var mode = els.syncModeDownload.checked ? 'download' : 'upload';
+      var warning = mode === 'download'
+        ? 'Data siswa dan absensi di perangkat ini akan DIGANTI dengan data dari Google Sheets. Lanjut?'
+        : 'Data siswa dan absensi di perangkat ini akan dikirim ke Google Sheets. Data cloud dengan ID yang sama akan ditimpa. Lanjut?';
+      if (!confirm(warning)) return;
+      els.syncModeBox.hidden = true;
+      els.syncSave.textContent = 'Simpan';
+      els.syncDisconnect.hidden = false;
+      startSyncSetup(url, token, mode).then(function (ok) {
+        if (ok) toast('Sinkronisasi cloud aktif.');
+      });
+    } else {
+      syncNow().then(function (ok) {
+        if (ok) toast('Sinkronisasi selesai.');
+      });
+    }
+  }
+
   function countEntries(key, students) {
     var rec = state.attendance[key];
     if (!rec) return 0;
@@ -1075,6 +1687,7 @@
     if (rec[id] === st) delete rec[id];
     else rec[id] = st;
     if (rec[id] !== 'izin') clearIzinNote(selectedKey, id);
+    touchAttendance(selectedKey, id);
     if (!Object.keys(rec).length) delete state.attendance[selectedKey];
 
     save();
@@ -1123,6 +1736,15 @@
         if (!Object.keys(notes).length) delete state.izinNotes[k];
       });
     }
+    remove.forEach(function (id) {
+      touchStudent(id);
+      Object.keys(state.rev.attendance).forEach(function (k) {
+        if (k.slice(k.indexOf('|') + 1) === id) {
+          delete state.rev.attendance[k];
+          delete state.dirty.attendance[k];
+        }
+      });
+    });
     selectedIds.clear();
     save();
     renderAll();
@@ -1183,7 +1805,9 @@
       var name = (parts.shift() || '').trim().slice(0, 60);
       if (!name) return;
       var kelas = parts.length ? normalizeKelas(parts.join(', ')) : defaultKelas;
-      state.students.push({ id: uid(), name: name, kelas: (kelas || defaultKelas).slice(0, 30) });
+      var id = uid();
+      state.students.push({ id: id, name: name, kelas: (kelas || defaultKelas).slice(0, 30) });
+      touchStudent(id);
       added++;
     });
     if (!added) {
@@ -1645,15 +2269,70 @@
   /* ---------------- events ---------------- */
   function bind() {
     els.schoolName.addEventListener('input', function () {
-      state.school = els.schoolName.value;
-      save();
+      if (els.schoolName.value !== state.school) {
+        state.school = els.schoolName.value;
+        touchSchool();
+        save();
+      }
     });
     els.schoolName.addEventListener('blur', function () {
       if (!els.schoolName.value.trim()) {
         els.schoolName.value = DEFAULT_SCHOOL;
-        state.school = DEFAULT_SCHOOL;
-        save();
+        if (state.school !== DEFAULT_SCHOOL) {
+          state.school = DEFAULT_SCHOOL;
+          touchSchool();
+          save();
+        }
       }
+    });
+
+    if (els.syncBtn) els.syncBtn.addEventListener('click', openSyncDialog);
+    if (els.syncStatus) els.syncStatus.addEventListener('click', openSyncDialog);
+    if (els.syncForm) {
+      els.syncForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitSyncForm();
+      });
+    }
+    [els.syncUrl, els.syncToken].forEach(function (input) {
+      if (!input) return;
+      input.addEventListener('input', function () {
+        if (!els.syncModeBox) return;
+        var changed = normSyncUrl(els.syncUrl.value) !== syncCfg.url ||
+          els.syncToken.value.trim() !== syncCfg.token;
+        els.syncModeBox.hidden = syncEnabled() && !changed;
+      });
+    });
+    if (els.syncNowBtn) {
+      els.syncNowBtn.addEventListener('click', function () {
+        if (!syncEnabled()) {
+          setDialogSyncStatus('Isi URL dan simpan dulu.', true);
+          els.syncUrl.focus();
+          return;
+        }
+        syncNow().then(function (ok) {
+          if (ok) toast('Sinkronisasi selesai.');
+        });
+      });
+    }
+    if (els.syncClose) {
+      els.syncClose.addEventListener('click', function () { els.syncDialog.close(); });
+    }
+    if (els.syncDisconnect) {
+      els.syncDisconnect.addEventListener('click', function () {
+        if (!confirm('Putuskan sinkronisasi cloud di perangkat ini? Data lokal tetap ada.')) return;
+        disconnectSync();
+        els.syncUrl.value = '';
+        els.syncToken.value = '';
+        els.syncModeBox.hidden = false;
+        els.syncSave.textContent = 'Simpan & sinkronkan';
+        els.syncDisconnect.hidden = true;
+        setDialogSyncStatus('Sinkronisasi cloud diputuskan di perangkat ini.');
+      });
+    }
+    window.addEventListener('online', function () { if (syncEnabled()) syncNow(); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && syncEnabled()) syncNow();
     });
 
     document.querySelectorAll('.tab').forEach(function (btn) {
@@ -1745,7 +2424,10 @@
       Object.keys(rec).forEach(function (id) {
         if (!visibleIds.has(id)) next[id] = rec[id];
       });
-      students.forEach(function (s) { next[s.id] = 'hadir'; });
+      students.forEach(function (s) {
+        if (rec[s.id] !== 'hadir') touchAttendance(selectedKey, s.id);
+        next[s.id] = 'hadir';
+      });
       state.attendance[selectedKey] = next;
       clearIzinNotes(selectedKey, students.map(function (s) { return s.id; }));
 
@@ -1763,7 +2445,11 @@
       var label = kelasFilter === 'Semua' ? 'semua kelas' : 'kelas ' + kelasFilter;
       if (!confirm('Kosongkan status absensi ' + label + ' pada tanggal ini?')) return;
 
-      students.forEach(function (s) { delete rec[s.id]; });
+      students.forEach(function (s) {
+        var had = rec[s.id] || izinNoteFor(selectedKey, s.id);
+        delete rec[s.id];
+        if (had) touchAttendance(selectedKey, s.id);
+      });
       if (!Object.keys(rec).length) delete state.attendance[selectedKey];
       clearIzinNotes(selectedKey, students.map(function (s) { return s.id; }));
       save();
@@ -1878,9 +2564,12 @@
           if (student.kelas !== kelas) movedTo = kelas;
           student.name = name.slice(0, 60);
           student.kelas = kelas.slice(0, 30);
+          touchStudent(student.id);
         }
       } else {
-        state.students.push({ id: uid(), name: name.slice(0, 60), kelas: kelas.slice(0, 30) });
+        var newId = uid();
+        state.students.push({ id: newId, name: name.slice(0, 60), kelas: kelas.slice(0, 30) });
+        touchStudent(newId);
       }
       save();
       els.studentDialog.close();
@@ -1926,10 +2615,14 @@
         var data = JSON.parse(text);
         if (!data || !Array.isArray(data.students)) throw new Error('format');
         var restored = sanitize(data);
-        if (!confirm('Pulihkan ' + restored.students.length + ' siswa dari cadangan? Data saat ini akan diganti.')) {
+        var restoreMsg = 'Pulihkan ' + restored.students.length + ' siswa dari cadangan? Data saat ini akan diganti.';
+        if (syncEnabled()) restoreMsg += ' Data di Google Sheets juga akan ditimpa dengan isi cadangan.';
+        if (!confirm(restoreMsg)) {
           return;
         }
         state = restored;
+        lastStamp = maxRev(state.rev);
+        markAllDirty();
         selectedIds.clear();
         deleteMode = false;
         els.schoolName.value = state.school;
@@ -1945,14 +2638,31 @@
     });
 
     els.wipeBtn.addEventListener('click', function () {
-      if (!confirm('Hapus semua siswa dan seluruh catatan absensi? Tindakan ini tidak bisa dibatalkan.')) return;
+      var cloud = syncEnabled();
+      var msg = cloud
+        ? 'Hapus semua siswa dan seluruh catatan absensi di perangkat ini DAN di Google Sheets? Tindakan ini tidak bisa dibatalkan.'
+        : 'Hapus semua siswa dan seluruh catatan absensi? Tindakan ini tidak bisa dibatalkan.';
+      if (!confirm(msg)) return;
       var school = state.school;
-      state = { school: school, students: [], attendance: {}, izinNotes: {} };
+      var schoolRev = (state.rev && state.rev.school) || 0;
+      state = {
+        school: school,
+        students: [],
+        attendance: {},
+        izinNotes: {},
+        rev: { school: schoolRev, students: {}, attendance: {} },
+        dirty: { school: false, students: {}, attendance: {} }
+      };
       selectedIds.clear();
       deleteMode = false;
       save();
       renderAll();
       toast('Semua data dihapus.');
+      if (cloud) {
+        wipeCloud().then(function () {
+          toast('Data cloud juga sudah dihapus.');
+        });
+      }
     });
   }
 
@@ -1970,6 +2680,10 @@
   els.bulkKelas.value = kelasFilter === 'Semua' ? 'Manajemen' : kelasFilter;
   bind();
   renderAll();
+  renderSyncStatus();
+  if (syncEnabled()) {
+    setTimeout(function () { syncNow(); }, 400);
+  }
   if (seeded) toast(seeded + ' siswa dari daftar Excel ditambahkan.');
   if (loggedIn) toast('Login sebagai admin: ' + adminName + ' - Anda dapat mengedit catatan absensi.');
 })();

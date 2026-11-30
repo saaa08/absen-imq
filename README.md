@@ -86,12 +86,42 @@ Pilih salah satu:
 
 Kartu hanya memuat tanggal yang sedang dibuka. Data tanggal lain, tombol pengaturan, dan daftar siswa lengkap tidak ikut terkirim.
 
+### Sinkronisasi PC dan HP (Google Sheets)
+Secara bawaan data hanya tersimpan di browser masing-masing perangkat. Supaya absensi di PC langsung terlihat di HP (dan sebaliknya), hubungkan aplikasi ke satu Google Sheet lewat Google Apps Script:
+
+1. Buka [script.google.com](https://script.google.com) → **New project**.
+2. Buat Google Sheet baru, lalu dari Sheet pilih **Extensions → Apps Script** (agar script terikat ke Sheet tersebut).
+3. Ganti isi `Code.gs` dengan file **`google-apps-script/Code.gs`** yang ada di folder ini.
+4. Ubah `SECRET = 'ganti-token-ini'` menjadi kata sandi acak milik Anda. Token ini juga diisi di aplikasi.
+5. Jalankan fungsi **`setup`** sekali dari editor Apps Script, lalu izinkan akses.
+6. Klik **Deploy → New deployment → Web app**.
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+   - Salin URL yang berakhiran **`/exec`**.
+7. Di aplikasi, klik **Sinkron cloud** di bagian bawah.
+8. Tempel URL `/exec` dan token yang sama.
+9. Pilih salah satu:
+   - **Kirim data perangkat ini ke cloud** — untuk perangkat pertama yang sudah berisi daftar siswa/absensi.
+   - **Ambil data dari cloud** — untuk perangkat kedua/HP agar datanya sama dengan cloud (data lokal perangkat itu akan diganti).
+10. Klik **Simpan & sinkronkan**.
+11. Di HP/perangkat lain, buka aplikasi, klik **Sinkron cloud**, masukkan URL dan token yang **sama**, pilih **Ambil data dari cloud**, lalu simpan.
+
+Setelah aktif, setiap perubahan (status absensi, alasan izin, tambah/edit/hapus siswa, nama sekolah) dikirim otomatis ke Google Sheet. Di perangkat lain, buka aplikasinya saat online agar data terbaru ditarik. Tombol **Sinkron cloud** bisa dipakai untuk memaksa sinkron; status di footer menunjukkan **Cloud: aktif**, **menunggu**, atau **gagal**.
+
+Catatan sinkronisasi:
+- Buka aplikasi lewat alamat yang sama di semua perangkat (misalnya link GitHub Pages). Jika dibuka langsung sebagai file `index.html`, sebagian browser memblokir permintaan ke Google Sheets.
+- Konflik pada siswa/tanggal yang sama diselesaikan dengan perubahan terakhir yang berhasil dikirim.
+- Jika dua perangkat mengubah data yang sama saat sama-sama offline, perubahan yang dikirim belakangan akan menang.
+- **Hapus semua data** juga mengosongkan Google Sheet jika sinkronisasi sedang aktif.
+- URL dan token disimpan di browser masing-masing perangkat. Token bukan pengamanan tingkat tinggi (bisa dilihat dari kode halaman), tetapi mencegah orang lain menulis tanpa mengetahui token.
+- Jangan mengubah nama sheet `Siswa`, `Absensi`, atau `Meta`; script memakai nama tersebut.
+
 ### Tanggal dan data
 - Setiap tanggal punya catatan sendiri. Anda bisa membuka tanggal lampau dan mengeditnya manual.
-- Data disimpan di **localStorage browser** pada perangkat ini. Data tidak otomatis pindah ke komputer lain.
+- Data disimpan di **localStorage browser** pada perangkat ini. Data tidak otomatis pindah ke komputer lain, kecuali sinkronisasi Google Sheets di atas sudah diaktifkan.
 - Gunakan **Cadangkan data** (kanan bawah) untuk mengunduh file JSON, dan **Pulihkan** untuk memuatnya kembali. Alasan izin ikut tersimpan di cadangan.
 - Jangan gunakan mode Incognito/Private untuk menyimpan data jangka panjang.
-- Menghapus data browser / situs akan menghapus data absensi.
+- Menghapus data browser / situs akan menghapus data absensi dan pengaturan sinkronisasi di perangkat itu.
 
 ## Isi file
 
@@ -101,6 +131,7 @@ Kartu hanya memuat tanggal yang sedang dibuka. Data tanggal lain, tombol pengatu
 | `styles.css` | Tampilan |
 | `app.js` | Logika absensi, penyimpanan, rekap, cetak, dan CSV |
 | `Daftar_Nama_Keguruan_dan_Management.xlsx` | Sumber daftar nama siswa yang diimpor ke aplikasi |
+| `google-apps-script/Code.gs` | Kode Google Apps Script untuk sinkronisasi ke Google Sheets |
 
 ## Catatan
 

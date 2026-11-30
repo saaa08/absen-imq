@@ -198,6 +198,8 @@
   <footer class="footer">
     <span class="save-note" id="saveNote">Data disimpan otomatis di browser ini</span>
     <div class="footer-actions">
+      <button type="button" class="linklike" id="syncBtn">Sinkron cloud</button>
+      <button type="button" class="linklike sync-status" id="syncStatus">Cloud: nonaktif</button>
       <button type="button" class="linklike" id="backupBtn">Cadangkan data</button>
       <button type="button" class="linklike" id="restoreBtn">Pulihkan</button>
       <button type="button" class="linklike danger" id="wipeBtn">Hapus semua data</button>
@@ -253,6 +255,51 @@
 
     <p class="share-note">Penerima hanya melihat gambar/ringkasan ini, bukan tampilan aplikasi. Data tanggal lain tidak ikut terkirim.</p>
   </div>
+</dialog>
+
+<!-- ============ DIALOG SINKRON CLOUD ============ -->
+<dialog id="syncDialog" aria-labelledby="syncTitle">
+  <form id="syncForm" class="dialog-form" novalidate>
+    <h2 id="syncTitle">Sinkronisasi Google Sheets</h2>
+    <p class="sync-intro">Hubungkan aplikasi ini ke satu Google Sheet supaya absensi di PC dan HP saling terlihat. Data tetap tersimpan lokal; cloud dipakai untuk berbagi antar perangkat.</p>
+
+    <label class="field">
+      URL Web App Apps Script
+      <input id="syncUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">
+      Token rahasia
+      <input id="syncToken" type="text" placeholder="sama dengan SECRET di Code.gs" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="sync-mode" id="syncModeBox">
+      <label><input type="radio" name="syncMode" id="syncModeUpload" value="upload" checked> Kirim data perangkat ini ke cloud</label>
+      <label><input type="radio" name="syncMode" id="syncModeDownload" value="download"> Ambil data dari cloud (ganti data perangkat ini)</label>
+      <p class="hint" style="margin:0">Perangkat yang sudah berisi data: pilih <strong>Kirim</strong>. Perangkat baru/HP: pilih <strong>Ambil dari cloud</strong>.</p>
+    </div>
+
+    <p class="sync-result" id="syncDialogStatus" hidden></p>
+
+    <details class="sync-steps">
+      <summary>Cara memasang (sekali saja)</summary>
+      <ol>
+        <li>Buka <strong>script.google.com</strong> &rarr; <em>New project</em>.</li>
+        <li>Ganti isi <code>Code.gs</code> dengan file <code>google-apps-script/Code.gs</code> dari folder ini, lalu ubah <code>SECRET</code>.</li>
+        <li>Jalankan fungsi <code>setup</code> sekali dan izinkan akses.</li>
+        <li><em>Deploy</em> &rarr; <em>New deployment</em> &rarr; tipe <em>Web app</em>.</li>
+        <li>Execute as: <strong>Me</strong>; Who has access: <strong>Anyone</strong>. Salin URL <code>/exec</code>.</li>
+        <li>Tempel URL itu dan token yang sama di dialog ini, lalu simpan.</li>
+      </ol>
+      <p>Setelah aktif, setiap perubahan dikirim otomatis. Tombol sinkron di footer bisa dipakai untuk memaksa tarik/kirim data. Sinkronisasi memakai JSONP + POST, jadi tidak perlu server tambahan.</p>
+    </details>
+
+    <div class="dialog-actions">
+      <button type="button" class="linklike danger dialog-delete" id="syncDisconnect" hidden>Putuskan cloud</button>
+      <button type="button" class="btn" id="syncClose">Tutup</button>
+      <button type="button" class="btn" id="syncNowBtn">Sinkron sekarang</button>
+      <button type="submit" class="btn btn-primary" id="syncSave">Simpan &amp; sinkronkan</button>
+    </div>
+  </form>
 </dialog>
 
 <div id="printArea" aria-hidden="true"></div>
