@@ -96,15 +96,16 @@ Secara bawaan data hanya tersimpan di browser masing-masing perangkat. Supaya ab
 5. Jalankan fungsi **`setup`** sekali dari editor Apps Script, lalu izinkan akses.
 6. Klik **Deploy → New deployment → Web app**.
    - **Execute as:** Me
-   - **Who has access:** Anyone
-   - Salin URL yang berakhiran **`/exec`**.
-7. Di aplikasi, klik **Sinkron cloud** di bagian bawah.
-8. Tempel URL `/exec` dan token yang sama.
+   - **Who has access:** **Anyone** — bukan "Anyone with Google account". Aplikasi memanggil Web App tanpa login Google, jadi pilihan lain akan dialihkan ke halaman login dan sinkronisasi gagal.
+7. URL `/exec` sudah tertanam sebagai `DEFAULT_SYNC_URL` di `app.js`, jadi kolom URL di aplikasi terisi otomatis. Kalau memakai deployment lain, ganti konstanta tersebut atau tempel URL/ID deployment-nya di dialog.
+8. Di aplikasi, klik **Sinkron cloud** di bagian bawah, lalu isi **token** yang sama dengan `SECRET`.
 9. Pilih salah satu:
    - **Kirim data perangkat ini ke cloud** — untuk perangkat pertama yang sudah berisi daftar siswa/absensi.
    - **Ambil data dari cloud** — untuk perangkat kedua/HP agar datanya sama dengan cloud (data lokal perangkat itu akan diganti).
 10. Klik **Simpan & sinkronkan**.
-11. Di HP/perangkat lain, buka aplikasi, klik **Sinkron cloud**, masukkan URL dan token yang **sama**, pilih **Ambil data dari cloud**, lalu simpan.
+11. Di HP/perangkat lain, buka aplikasi, klik **Sinkron cloud**, isi token yang **sama**, pilih **Ambil data dari cloud**, lalu simpan.
+
+Jika membuka URL `/exec` di browser malah muncul halaman login Google, akses deployment belum benar: buka **Deploy → Manage deployments**, klik ikon pensil, ubah **Who has access** menjadi **Anyone**, lalu **Deploy**.
 
 Setelah aktif, setiap perubahan (status absensi, alasan izin, tambah/edit/hapus siswa, nama sekolah) dikirim otomatis ke Google Sheet. Di perangkat lain, buka aplikasinya saat online agar data terbaru ditarik. Tombol **Sinkron cloud** bisa dipakai untuk memaksa sinkron; status di footer menunjukkan **Cloud: aktif**, **menunggu**, atau **gagal**.
 
@@ -115,6 +116,16 @@ Catatan sinkronisasi:
 - **Hapus semua data** juga mengosongkan Google Sheet jika sinkronisasi sedang aktif.
 - URL dan token disimpan di browser masing-masing perangkat. Token bukan pengamanan tingkat tinggi (bisa dilihat dari kode halaman), tetapi mencegah orang lain menulis tanpa mengetahui token.
 - Jangan mengubah nama sheet `Siswa`, `Absensi`, atau `Meta`; script memakai nama tersebut.
+
+#### Jika muncul "Tidak bisa menghubungi Google Sheets"
+Biasanya deployment masih meminta login Google. Cek dengan cepat:
+1. Di dialog **Sinkron cloud**, klik **Tes koneksi**. Tab baru akan membuka `.../exec?action=ping&token=...`.
+   - Muncul JSON seperti `{"ok":true,...}` → akses publik sudah benar; periksa lagi token dan URL di perangkat itu.
+   - Muncul halaman login Google → deployment belum publik.
+2. Buka Apps Script → **Deploy → Manage deployments → ikon pensil** pada deployment tersebut.
+3. Pastikan **Execute as: Me** dan **Who has access: Anyone**, lalu klik **Deploy**.
+4. Pilihan **Anyone with Google account** tetap meminta login, jadi tidak bisa dipakai.
+5. Jika **Anyone** sudah dipilih tetapi masih diarahkan ke login, kemungkinan akun Google-nya akun Workspace/kantor/sekolah yang memblokir akses anonim. Deploy ulang dari akun Gmail pribadi.
 
 ### Tanggal dan data
 - Setiap tanggal punya catatan sendiri. Anda bisa membuka tanggal lampau dan mengeditnya manual.

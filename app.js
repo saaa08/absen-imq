@@ -17,6 +17,9 @@
   var SEED_KEY = 'absen-imq-seed-excel-v1';
   var SYNC_KEY = 'absen-imq-sync-v1';
   var SYNC_REV_KEY = 'absen-imq-sync-rev-v1';
+  // URL Web App Google Apps Script bawaan. Isi dialog sync otomatis memakai ini;
+  // token tetap diisi manual di tiap perangkat.
+  var DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbw5Z_8QewR4hRmJHL9TDk3p2Gy8I000Q9E0AvO5H0CMsdomCL9P3Zp1zBJnRtjdu86C/exec';
   var SEED_STUDENTS = [
     { name: "Arifa'i Maulana Yusuf", kelas: 'Keguruan' },
     { name: 'Bahrudin Abdul Mujib', kelas: 'Keguruan' },
@@ -746,6 +749,7 @@
     syncDialog: document.getElementById('syncDialog'),
     syncForm: document.getElementById('syncForm'),
     syncUrl: document.getElementById('syncUrl'),
+    syncTest: document.getElementById('syncTest'),
     syncToken: document.getElementById('syncToken'),
     syncModeBox: document.getElementById('syncModeBox'),
     syncModeUpload: document.getElementById('syncModeUpload'),
@@ -923,7 +927,10 @@
         if (script.parentNode) script.parentNode.removeChild(script);
       }
       window[cb] = function (data) { cleanup(); resolve(data); };
-      script.onerror = function () { cleanup(); reject(new Error('Tidak bisa menghubungi Google Sheets.')); };
+      script.onerror = function () {
+        cleanup();
+        reject(new Error('Tidak bisa menghubungi Google Sheets. Periksa internet, lalu pastikan deployment: Execute as = Me dan Who has access = Anyone.'));
+      };
       script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + cb + '&_=' + Date.now();
       document.head.appendChild(script);
     });
@@ -1156,7 +1163,13 @@
     syncTimer = setTimeout(syncNow, 1800);
   }
   function normSyncUrl(url) {
-    return String(url || '').trim().replace(/\s+/g, '');
+    var v = String(url || '').trim().replace(/\s+/g, '');
+    if (!v) return '';
+    // Terima ID deployment saja, lalu ubah jadi URL Web App yang lengkap.
+    if (/^[A-Za-z0-9_-]{20,}$/.test(v)) {
+      return 'https://script.google.com/macros/s/' + v + '/exec';
+    }
+    return v;
   }
   function startSyncSetup(url, token, mode) {
     syncCfg = { url: normSyncUrl(url), token: String(token || '').trim() };
@@ -1206,7 +1219,7 @@
   function openSyncDialog() {
     if (!els.syncDialog) return;
     var configured = syncEnabled();
-    els.syncUrl.value = syncCfg.url;
+    els.syncUrl.value = syncCfg.url || DEFAULT_SYNC_URL;
     els.syncToken.value = syncCfg.token;
     els.syncModeBox.hidden = configured;
     els.syncSave.textContent = configured ? 'Simpan' : 'Simpan & sinkronkan';
@@ -1216,15 +1229,21 @@
     if (!els.syncDialog.open) els.syncDialog.showModal();
   }
   function submitSyncForm() {
-    var url = normSyncUrl(els.syncUrl.value);
+    var raw = String(els.syncUrl.value || '').trim();
+    var url = normSyncUrl(raw);
     var token = els.syncToken.value.trim();
     if (!url) {
-      setDialogSyncStatus('URL Web App wajib diisi.', true);
+      setDialogSyncStatus('URL Web App atau ID deployment wajib diisi.', true);
+      els.syncUrl.focus();
+      return;
+    }
+    if (!/^https?:/i.test(raw) && /^[A-Za-z0-9_-]{20,}$/.test(raw) && !/^AKfycb/.test(raw)) {
+      setDialogSyncStatus('Itu sepertinya Script ID, bukan ID deployment. Ambil dari Deploy → Manage deployments; ID deployment berawalan "AKfycb".', true);
       els.syncUrl.focus();
       return;
     }
     if (!/^https?:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url)) {
-      setDialogSyncStatus('URL harus berupa link Web App Apps Script yang berakhiran /exec.', true);
+      setDialogSyncStatus('Isi URL Web App yang berakhiran /exec, atau tempel ID deployment-nya saja.', true);
       els.syncUrl.focus();
       return;
     }
@@ -2288,6 +2307,18 @@
 
     if (els.syncBtn) els.syncBtn.addEventListener('click', openSyncDialog);
     if (els.syncStatus) els.syncStatus.addEventListener('click', openSyncDialog);
+    if (els.syncTest) {
+      els.syncTest.addEventListener('click', function () {
+        var url = normSyncUrl(els.syncUrl.value);
+        if (!/^https?:\/\/script\.google\.com\//.test(url)) {
+          setDialogSyncStatus('Isi URL Web App dulu sebelum tes koneksi.', true);
+          els.syncUrl.focus();
+          return;
+        }
+        var token = els.syncToken.value.trim();
+        window.open(url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=ping&token=' + encodeURIComponent(token), '_blank', 'noopener');
+      });
+    }
     if (els.syncForm) {
       els.syncForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2322,7 +2353,7 @@
       els.syncDisconnect.addEventListener('click', function () {
         if (!confirm('Putuskan sinkronisasi cloud di perangkat ini? Data lokal tetap ada.')) return;
         disconnectSync();
-        els.syncUrl.value = '';
+        els.syncUrl.value = DEFAULT_SYNC_URL;
         els.syncToken.value = '';
         els.syncModeBox.hidden = false;
         els.syncSave.textContent = 'Simpan & sinkronkan';
