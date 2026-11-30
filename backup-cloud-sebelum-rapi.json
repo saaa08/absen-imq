@@ -1,0 +1,1398 @@
+{
+  "ok": true,
+  "epoch": "9d066671-c190-43db-aa12-0a0b080c5c53",
+  "school": {
+    "value": "ABSENSI IMQ 25",
+    "updatedAt": 1796058003643
+  },
+  "students": [
+    {
+      "id": "smwyungld1vvdk",
+      "name": "Arifa'i Maulana Yusuf",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 1
+    },
+    {
+      "id": "smwyungld25rt4",
+      "name": "Bahrudin Abdul Mujib",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 2
+    },
+    {
+      "id": "smwyungld3vmhc",
+      "name": "Bayu Samudro",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 3
+    },
+    {
+      "id": "smwyungld4tdds",
+      "name": "Faridatul Kholidah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 4
+    },
+    {
+      "id": "smwyungld5641f",
+      "name": "Habib Sonna Al Wafa",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 5
+    },
+    {
+      "id": "smwyungle60pq0",
+      "name": "Inayah Jamilah Sya'baniyyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 6
+    },
+    {
+      "id": "smwyungle74tz6",
+      "name": "Ingrid Pradita Kinanti",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 7
+    },
+    {
+      "id": "smwyungle8n2oa",
+      "name": "Iqbal Julyansyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 8
+    },
+    {
+      "id": "smwyungle9gbig",
+      "name": "Ismi Tri Agustina",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 9
+    },
+    {
+      "id": "smwyungleafzam",
+      "name": "M. Asroful Amin",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 10
+    },
+    {
+      "id": "smwyunglebv9y0",
+      "name": "M. Asrul Mufadhol",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 11
+    },
+    {
+      "id": "smwyunglec6uo6",
+      "name": "M. Fajrul Jamal",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 12
+    },
+    {
+      "id": "smwyungledv53d",
+      "name": "M. Fakhri Hilal Nurdin",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 13
+    },
+    {
+      "id": "smwyungleet0ah",
+      "name": "M. Jaharul Qoyyum",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 14
+    },
+    {
+      "id": "smwyunglefmpwl",
+      "name": "M. Luthfil Kamiil",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 15
+    },
+    {
+      "id": "smwyungleg20f9",
+      "name": "M. Rizki Bimaimmain",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 16
+    },
+    {
+      "id": "smwyunglehfhpx",
+      "name": "Maimuna Khoirah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 17
+    },
+    {
+      "id": "smwyunglei8jv2",
+      "name": "Maulana Abdul Aziz",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 18
+    },
+    {
+      "id": "smwyunglejsm9c",
+      "name": "Mubarroroh Hashinah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 19
+    },
+    {
+      "id": "smwyunglekfp0v",
+      "name": "Na'imatul Maslihah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 20
+    },
+    {
+      "id": "smwyunglelm1aa",
+      "name": "Nisaa'ul Fuadati",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 21
+    },
+    {
+      "id": "smwyunglemjmt0",
+      "name": "Novela Putri Zahrani",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 22
+    },
+    {
+      "id": "smwyunglenf1yc",
+      "name": "Nur Hidayaturrohmah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 23
+    },
+    {
+      "id": "smwyungleo3cyr",
+      "name": "Nurul Istiqomah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 24
+    },
+    {
+      "id": "smwyunglep55kc",
+      "name": "Purbo Retno Kartika Sari",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 25
+    },
+    {
+      "id": "smwyungleq8xml",
+      "name": "Rahma Fadiyah Rumiyati",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 26
+    },
+    {
+      "id": "smwyunglerusfx",
+      "name": "Sahara Nadin Candra Kirana",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 27
+    },
+    {
+      "id": "smwyunglesax93",
+      "name": "Saliya Marwa Mufidah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 28
+    },
+    {
+      "id": "smwyungletianf",
+      "name": "Saskia Indah Permatasari",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 29
+    },
+    {
+      "id": "smwyungleucwxs",
+      "name": "Subeqi Fajar Firmansyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 30
+    },
+    {
+      "id": "smwyunglevfr7c",
+      "name": "Syukria Lutfiani",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 31
+    },
+    {
+      "id": "smwyunglewlwrg",
+      "name": "Tsamarotul Kholwat",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 32
+    },
+    {
+      "id": "smwyunglexejad",
+      "name": "Tsamarotun Naqiyyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 33
+    },
+    {
+      "id": "smwyungleyt04x",
+      "name": "Visa Aulia Nugraha",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 34
+    },
+    {
+      "id": "smwyunglezn9j8",
+      "name": "Zabrina Nur Ainiyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 35
+    },
+    {
+      "id": "smwyungle10de9r",
+      "name": "A. Faril Fitroni",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 36
+    },
+    {
+      "id": "smwyungle11aqqs",
+      "name": "A. Fernanda Jalaluddin",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 37
+    },
+    {
+      "id": "smwyungle12xdil",
+      "name": "A. Malik Bintinar",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 38
+    },
+    {
+      "id": "smwyungle13cpyt",
+      "name": "Achmad Ashiddiq",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 39
+    },
+    {
+      "id": "smwyungle149e3l",
+      "name": "Andraine Andika",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 40
+    },
+    {
+      "id": "smwyungle15xzfi",
+      "name": "Anisha",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 41
+    },
+    {
+      "id": "smwyungle16n530",
+      "name": "Aprilia Fatur Rohma",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 42
+    },
+    {
+      "id": "smwyungle170mbd",
+      "name": "Churyatul Aliah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 43
+    },
+    {
+      "id": "smwyungle18suhw",
+      "name": "Danny Rangga Purnomo",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 44
+    },
+    {
+      "id": "smwyungle19yt1h",
+      "name": "Dewangga Putra Ayuditya",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 45
+    },
+    {
+      "id": "smwyungle1a12ew",
+      "name": "Dhena Bagus Tirta Ananda",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 46
+    },
+    {
+      "id": "smwyungle1bhvtw",
+      "name": "Elan Hadi Guritno",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 47
+    },
+    {
+      "id": "smwyungle1c1ti2",
+      "name": "Fahmi Adiansyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 48
+    },
+    {
+      "id": "smwyungle1dvwmu",
+      "name": "Hikmatul Muba'asa Azmi",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 49
+    },
+    {
+      "id": "smwyungle1ei2zv",
+      "name": "Khoirul Umam Okfransyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 50
+    },
+    {
+      "id": "smwyungle1fwjf9",
+      "name": "Lailatun May Ni'ma",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 51
+    },
+    {
+      "id": "smwyungle1gnq83",
+      "name": "M. Abdul Fajar",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 52
+    },
+    {
+      "id": "smwyungle1hcb6o",
+      "name": "M. Fajar Wahyu",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 53
+    },
+    {
+      "id": "smwyungle1ipy4h",
+      "name": "M. Ja'far Shodiq",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 54
+    },
+    {
+      "id": "smwyungle1jma1e",
+      "name": "M. Khodimul Falakh",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 55
+    },
+    {
+      "id": "smwyungle1kag1j",
+      "name": "M. Khoirul Muzakkir",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 56
+    },
+    {
+      "id": "smwyungle1lbnte",
+      "name": "M. Kholasol Muiz",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 57
+    },
+    {
+      "id": "smwyungle1mas9c",
+      "name": "M. Noor Rohman Al Banjari",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 58
+    },
+    {
+      "id": "smwyungle1n2kap",
+      "name": "M. Wahyu Adriansyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 59
+    },
+    {
+      "id": "smwyungle1oj40s",
+      "name": "Maulana Hilal Ahmad",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 60
+    },
+    {
+      "id": "smwyungle1poc3n",
+      "name": "Nabella Kholifi Zahra",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 61
+    },
+    {
+      "id": "smwyungle1qmuay",
+      "name": "Najwa Hanifah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 62
+    },
+    {
+      "id": "smwyungle1rzm1n",
+      "name": "Nazwa Qurotul Aini",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 63
+    },
+    {
+      "id": "smwyungle1s1qtu",
+      "name": "Niswatusy Syafi'ah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 64
+    },
+    {
+      "id": "smwyungle1tyn7s",
+      "name": "Nova Elia Pratomo",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 65
+    },
+    {
+      "id": "smwyungle1u14za",
+      "name": "Nur Aini",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 66
+    },
+    {
+      "id": "smwyungle1vyc81",
+      "name": "Nurul Latifatus Shofi",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 67
+    },
+    {
+      "id": "smwyungle1w33l6",
+      "name": "Putri Eka Aminatun",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 68
+    },
+    {
+      "id": "smwyungle1x8izr",
+      "name": "Refan Risky Maulana",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 69
+    },
+    {
+      "id": "smwyungle1yr3kl",
+      "name": "Reni Susanti",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 70
+    },
+    {
+      "id": "smwyungle1zotqn",
+      "name": "Shoidatul Mukarromah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 71
+    },
+    {
+      "id": "smwyungle209iq2",
+      "name": "Umar Shiddiqin",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 72
+    },
+    {
+      "id": "smwyungle21noxm",
+      "name": "Wahyu Widiono",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 73
+    },
+    {
+      "id": "smwyungle22uh8y",
+      "name": "Wisnu Kalamul Khaq Tsani",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 74
+    },
+    {
+      "id": "smwyungle23tgw3",
+      "name": "Zacky Frizzy Fernanda",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 75
+    },
+    {
+      "id": "smwyunglf24buwq",
+      "name": "Zumrotul Hamida",
+      "kelas": "Manajemen",
+      "updatedAt": 1796057677998,
+      "deleted": false,
+      "rev": 76
+    },
+    {
+      "id": "smx3hy52f17hdr",
+      "name": "Arifa'i Maulana Yusuf",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 97
+    },
+    {
+      "id": "smx3hy52f2y2sr",
+      "name": "Bahrudin Abdul Mujib",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 98
+    },
+    {
+      "id": "smx3hy52f35dcc",
+      "name": "Bayu Samudro",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 99
+    },
+    {
+      "id": "smx3hy52f4spw1",
+      "name": "Faridatul Kholidah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 100
+    },
+    {
+      "id": "smx3hy52f50ext",
+      "name": "Habib Sonna Al Wafa",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 101
+    },
+    {
+      "id": "smx3hy52f6sq0g",
+      "name": "Inayah Jamilah Sya'baniyyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 102
+    },
+    {
+      "id": "smx3hy52f7b4ij",
+      "name": "Ingrid Pradita Kinanti",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 103
+    },
+    {
+      "id": "smx3hy52f8eetg",
+      "name": "Iqbal Julyansyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 104
+    },
+    {
+      "id": "smx3hy52f97ems",
+      "name": "Ismi Tri Agustina",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 105
+    },
+    {
+      "id": "smx3hy52fawclw",
+      "name": "M. Asroful Amin",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 106
+    },
+    {
+      "id": "smx3hy52fbzb72",
+      "name": "M. Asrul Mufadhol",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 107
+    },
+    {
+      "id": "smx3hy52fcmzok",
+      "name": "M. Fajrul Jamal",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 108
+    },
+    {
+      "id": "smx3hy52fd9qcm",
+      "name": "M. Fakhri Hilal Nurdin",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 109
+    },
+    {
+      "id": "smx3hy52feei0a",
+      "name": "M. Jaharul Qoyyum",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 110
+    },
+    {
+      "id": "smx3hy52ff2wya",
+      "name": "M. Luthfil Kamiil",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 111
+    },
+    {
+      "id": "smx3hy52fg5cks",
+      "name": "M. Rizki Bimaimmain",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 112
+    },
+    {
+      "id": "smx3hy52fhzo8m",
+      "name": "Maimuna Khoirah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 113
+    },
+    {
+      "id": "smx3hy52fir2n4",
+      "name": "Maulana Abdul Aziz",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 114
+    },
+    {
+      "id": "smx3hy52fjddz3",
+      "name": "Mubarroroh Hashinah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 115
+    },
+    {
+      "id": "smx3hy52fke5kp",
+      "name": "Na'imatul Maslihah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 116
+    },
+    {
+      "id": "smx3hy52fl74ci",
+      "name": "Nisaa'ul Fuadati",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 117
+    },
+    {
+      "id": "smx3hy52fmg08r",
+      "name": "Novela Putri Zahrani",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 118
+    },
+    {
+      "id": "smx3hy52fnm64w",
+      "name": "Nur Hidayaturrohmah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 119
+    },
+    {
+      "id": "smx3hy52fotl7j",
+      "name": "Nurul Istiqomah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 120
+    },
+    {
+      "id": "smx3hy52fpgl0z",
+      "name": "Purbo Retno Kartika Sari",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 121
+    },
+    {
+      "id": "smx3hy52fqc4ar",
+      "name": "Rahma Fadiyah Rumiyati",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 122
+    },
+    {
+      "id": "smx3hy52fructa",
+      "name": "Sahara Nadin Candra Kirana",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 123
+    },
+    {
+      "id": "smx3hy52fslq1f",
+      "name": "Saliya Marwa Mufidah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 124
+    },
+    {
+      "id": "smx3hy52ft0emz",
+      "name": "Saskia Indah Permatasari",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 125
+    },
+    {
+      "id": "smx3hy52fud18f",
+      "name": "Subeqi Fajar Firmansyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 126
+    },
+    {
+      "id": "smx3hy52fvwsm9",
+      "name": "Syukria Lutfiani",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 127
+    },
+    {
+      "id": "smx3hy52fwlcj9",
+      "name": "Tsamarotul Kholwat",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 128
+    },
+    {
+      "id": "smx3hy52fx1i43",
+      "name": "Tsamarotun Naqiyyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 129
+    },
+    {
+      "id": "smx3hy52fywaxu",
+      "name": "Visa Aulia Nugraha",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 130
+    },
+    {
+      "id": "smx3hy52fz483i",
+      "name": "Zabrina Nur Ainiyah",
+      "kelas": "Keguruan",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 131
+    },
+    {
+      "id": "smx3hy52f10a8uc",
+      "name": "A. Faril Fitroni",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 132
+    },
+    {
+      "id": "smx3hy52f11e47k",
+      "name": "A. Fernanda Jalaluddin",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 133
+    },
+    {
+      "id": "smx3hy52f12mx1t",
+      "name": "A. Malik Bintinar",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 134
+    },
+    {
+      "id": "smx3hy52f13574o",
+      "name": "Achmad Ashiddiq",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 135
+    },
+    {
+      "id": "smx3hy52f1465s5",
+      "name": "Andraine Andika",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 136
+    },
+    {
+      "id": "smx3hy52f15l0hz",
+      "name": "Anisha",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 137
+    },
+    {
+      "id": "smx3hy52f16y85r",
+      "name": "Aprilia Fatur Rohma",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 138
+    },
+    {
+      "id": "smx3hy52f17ldi1",
+      "name": "Churyatul Aliah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 139
+    },
+    {
+      "id": "smx3hy52f18tyrj",
+      "name": "Danny Rangga Purnomo",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 140
+    },
+    {
+      "id": "smx3hy52f19mply",
+      "name": "Dewangga Putra Ayuditya",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 141
+    },
+    {
+      "id": "smx3hy52f1am8pr",
+      "name": "Dhena Bagus Tirta Ananda",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 142
+    },
+    {
+      "id": "smx3hy52f1byaqh",
+      "name": "Elan Hadi Guritno",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 143
+    },
+    {
+      "id": "smx3hy52f1c606e",
+      "name": "Fahmi Adiansyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 144
+    },
+    {
+      "id": "smx3hy52f1d6hfg",
+      "name": "Hikmatul Muba'asa Azmi",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 145
+    },
+    {
+      "id": "smx3hy52f1e2wvo",
+      "name": "Khoirul Umam Okfransyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 146
+    },
+    {
+      "id": "smx3hy52f1fgi9e",
+      "name": "Lailatun May Ni'ma",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 147
+    },
+    {
+      "id": "smx3hy52f1g1wyi",
+      "name": "M. Abdul Fajar",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 148
+    },
+    {
+      "id": "smx3hy52f1h609y",
+      "name": "M. Fajar Wahyu",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 149
+    },
+    {
+      "id": "smx3hy52f1io2ad",
+      "name": "M. Ja'far Shodiq",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 150
+    },
+    {
+      "id": "smx3hy52f1jxkyu",
+      "name": "M. Khodimul Falakh",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 151
+    },
+    {
+      "id": "smx3hy52f1kmzqn",
+      "name": "M. Khoirul Muzakkir",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 152
+    },
+    {
+      "id": "smx3hy52f1lx7vg",
+      "name": "M. Kholasol Muiz",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 153
+    },
+    {
+      "id": "smx3hy52f1mq0as",
+      "name": "M. Noor Rohman Al Banjari",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058223546,
+      "deleted": true,
+      "rev": 173
+    },
+    {
+      "id": "smx3hy52f1nw6ms",
+      "name": "M. Wahyu Adriansyah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 155
+    },
+    {
+      "id": "smx3hy52f1oncax",
+      "name": "Maulana Hilal Ahmad",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 156
+    },
+    {
+      "id": "smx3hy52f1pm048",
+      "name": "Nabella Kholifi Zahra",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 157
+    },
+    {
+      "id": "smx3hy52f1qlp82",
+      "name": "Najwa Hanifah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 158
+    },
+    {
+      "id": "smx3hy52f1ro5bo",
+      "name": "Nazwa Qurotul Aini",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 159
+    },
+    {
+      "id": "smx3hy52f1sgccu",
+      "name": "Niswatusy Syafi'ah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 160
+    },
+    {
+      "id": "smx3hy52f1tignh",
+      "name": "Nova Elia Pratomo",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 161
+    },
+    {
+      "id": "smx3hy52f1umst9",
+      "name": "Nur Aini",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 162
+    },
+    {
+      "id": "smx3hy52f1vbjk2",
+      "name": "Nurul Latifatus Shofi",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 163
+    },
+    {
+      "id": "smx3hy52f1w18qf",
+      "name": "Putri Eka Aminatun",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 164
+    },
+    {
+      "id": "smx3hy52f1xbfrw",
+      "name": "Refan Risky Maulana",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 165
+    },
+    {
+      "id": "smx3hy52f1yn0rc",
+      "name": "Reni Susanti",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 166
+    },
+    {
+      "id": "smx3hy52f1z6cbh",
+      "name": "Shoidatul Mukarromah",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 167
+    },
+    {
+      "id": "smx3hy52f20i0l7",
+      "name": "Umar Shiddiqin",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 168
+    },
+    {
+      "id": "smx3hy52f21habs",
+      "name": "Wahyu Widiono",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 169
+    },
+    {
+      "id": "smx3hy52f22abby",
+      "name": "Wisnu Kalamul Khaq Tsani",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 170
+    },
+    {
+      "id": "smx3hy52f23jyz8",
+      "name": "Zacky Frizzy Fernanda",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 171
+    },
+    {
+      "id": "smx3hy52f2416f1",
+      "name": "Zumrotul Hamida",
+      "kelas": "Manajemen",
+      "updatedAt": 1796058003643,
+      "deleted": false,
+      "rev": 172
+    }
+  ],
+  "attendance": [
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle10de9r",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 77
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle11aqqs",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 78
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle12xdil",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 79
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle13cpyt",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 80
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle149e3l",
+      "status": "izin",
+      "note": "ketiduran",
+      "updatedAt": 1796057677998,
+      "rev": 81
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle15xzfi",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 82
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle170mbd",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 83
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle18suhw",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 84
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle16n530",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 85
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle19yt1h",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 86
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle1a12ew",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 87
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle1c1ti2",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 88
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle1bhvtw",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 89
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungld25rt4",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 90
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungld3vmhc",
+      "status": "izin",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 91
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungld4tdds",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 92
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungld5641f",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 93
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle60pq0",
+      "status": "ghoib",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 94
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungld1vvdk",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 95
+    },
+    {
+      "date": "2026-11-25",
+      "studentId": "smwyungle9gbig",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796057677998,
+      "rev": 96
+    },
+    {
+      "date": "2026-12-01",
+      "studentId": "smwyungle209iq2",
+      "status": "hadir",
+      "note": "",
+      "updatedAt": 1796058725466,
+      "rev": 174
+    }
+  ],
+  "rev": 174,
+  "serverTime": 1796058898377
+}

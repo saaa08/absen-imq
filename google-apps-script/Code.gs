@@ -151,6 +151,16 @@ function cellText(value) {
   return String(value == null ? '' : value).trim();
 }
 
+function normName(value) {
+  return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function cellBool(value) {
+  if (value === true) return true;
+  var s = String(value == null ? '' : value).trim().toLowerCase();
+  return s === 'true' || s === '1' || s === 'yes';
+}
+
 function ensureSheet(ss, name, headers) {
   var sheet = ss.getSheetByName(name);
   if (!sheet) sheet = ss.insertSheet(name);
@@ -274,7 +284,7 @@ function apiPush(body) {
       }
     }
 
-    rev = upsertStudents(ss, body.students || [], rev);
+    rev = upsertStudents(ss, dedupeNewStudents(ss, body.students || []), rev);
     rev = upsertAttendance(ss, body.attendance || [], rev);
     writeMeta(ss, 'rev', rev);
 
@@ -282,6 +292,48 @@ function apiPush(body) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Cegah siswa dobel: jika sebuah perangkat membuat ulang daftar siswa
+ * (ID baru, tetapi namanya sama dengan siswa aktif yang sudah ada), ID baru
+ * itu diubah menjadi tombstone. Perangkat tersebut lalu menarik data lama
+ * dan tidak menambah baris dobel. Nama siswa dianggap unik.
+ */
+function dedupeNewStudents(ss, list) {
+  if (!list.length) return list;
+  var sheet = ss.getSheetByName(SHEET_SISWA);
+  var last = sheet.getLastRow();
+  var rows = last >= 2
+    ? sheet.getRange(2, 1, last - 1, HEADER_SISWA.length).getValues()
+    : [];
+  var knownIds = {};
+  var nameToId = {};
+  rows.forEach(function (row) {
+    var id = cellText(row[0]);
+    var name = normName(row[1]);
+    if (!id) return;
+    knownIds[id] = true;
+    if (name && !cellBool(row[4])) nameToId[name] = id;
+  });
+  return list.map(function (rec) {
+    var id = String((rec && rec.id) || '').trim();
+    if (!id || (rec && rec.deleted) || knownIds[id]) return rec;
+    var name = normName(rec && rec.name);
+    var owner = name ? nameToId[name] : '';
+    if (owner && owner !== id) {
+      return {
+        id: id,
+        name: rec.name,
+        kelas: rec.kelas,
+        deleted: true,
+        updatedAt: Number(rec.updatedAt) || Date.now()
+      };
+    }
+    if (name) nameToId[name] = id;
+    knownIds[id] = true;
+    return rec;
+  });
 }
 
 function upsertStudents(ss, list, rev) {

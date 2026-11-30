@@ -171,6 +171,19 @@
     uidCounter++;
     return 's' + Date.now().toString(36) + uidCounter.toString(36) + Math.random().toString(36).slice(2, 6);
   }
+  // ID tetap untuk daftar siswa bawaan: perangkat berbeda menghasilkan ID yang
+  // sama, sehingga daftar bawaan tidak berlipat saat disinkronkan.
+  function seedStudentId(name, kelas) {
+    var s = String(name || '').toLowerCase() + '|' + String(kelas || '').toLowerCase();
+    var h1 = 2166136261;
+    var h2 = 5381;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      h1 = ((h1 ^ c) * 16777619) >>> 0;
+      h2 = (((h2 << 5) + h2) ^ c) >>> 0;
+    }
+    return 'sm' + h1.toString(36) + h2.toString(36);
+  }
   var lastStamp = 0;
   function nextTs() {
     var t = Date.now();
@@ -273,7 +286,7 @@
       if (!name || CLASSES.indexOf(kelas) === -1) return;
       var key = name.toLowerCase() + '|' + kelas;
       if (existing[key]) return;
-      var id = uid();
+      var id = seedStudentId(name, kelas);
       state.students.push({ id: id, name: name, kelas: kelas });
       touchStudent(id);
       existing[key] = true;
@@ -750,6 +763,7 @@
     syncForm: document.getElementById('syncForm'),
     syncUrl: document.getElementById('syncUrl'),
     syncTest: document.getElementById('syncTest'),
+    syncResetUrl: document.getElementById('syncResetUrl'),
     syncToken: document.getElementById('syncToken'),
     syncModeBox: document.getElementById('syncModeBox'),
     syncModeUpload: document.getElementById('syncModeUpload'),
@@ -913,6 +927,40 @@
       attendance: attendance
     };
   }
+  function httpGetJson(url) {
+    var full = url + (url.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now();
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : 0;
+    var opts = { mode: 'cors', redirect: 'follow', cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
+    function done(err, data) {
+      clearTimeout(timer);
+      if (err) throw err;
+      return data;
+    }
+    return fetch(full, opts).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      var data;
+      try { data = JSON.parse(text); }
+      catch (e) { throw new Error('Respon bukan JSON (kemungkinan halaman login).'); }
+      return done(null, data);
+    }).catch(function (err) {
+      return done(err);
+    });
+  }
+  function getJsonWithFallback(url) {
+    // CORS terbukti didukung Apps Script; JSONP dipakai sebagai cadangan untuk
+    // browser yang memblokir skrip lintas situs.
+    return httpGetJson(url).catch(function (err) {
+      return jsonpRequest(url).catch(function (err2) {
+        console.error('GET CORS gagal:', err);
+        console.error('GET JSONP gagal:', err2);
+        throw new Error('Tidak bisa menghubungi Google Sheets. Periksa internet, Execute as = Me, dan Who has access = Anyone.');
+      });
+    });
+  }
   function jsonpRequest(url) {
     return new Promise(function (resolve, reject) {
       var cb = '__absenSync' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -1075,7 +1123,7 @@
     var sep = syncCfg.url.indexOf('?') === -1 ? '?' : '&';
     var url = syncCfg.url + sep + 'action=pull&since=' + encodeURIComponent(syncRev) +
       '&token=' + encodeURIComponent(syncCfg.token);
-    return jsonpRequest(url).then(function (data) {
+    return getJsonWithFallback(url).then(function (data) {
       if (!data || data.ok !== true) {
         throw new Error(data && data.error ? data.error : 'Respon Google Sheets tidak dikenali.');
       }
@@ -2334,6 +2382,12 @@
         els.syncModeBox.hidden = syncEnabled() && !changed;
       });
     });
+    if (els.syncResetUrl) {
+      els.syncResetUrl.addEventListener('click', function () {
+        els.syncUrl.value = DEFAULT_SYNC_URL;
+        setDialogSyncStatus('URL bawaan dipakai. Klik "Simpan & sinkronkan".');
+      });
+    }
     if (els.syncNowBtn) {
       els.syncNowBtn.addEventListener('click', function () {
         if (!syncEnabled()) {
